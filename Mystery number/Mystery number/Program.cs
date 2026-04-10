@@ -1,17 +1,17 @@
 ﻿// See https://aka.ms/new-console-template for more information
 using System;
 
-Console.WriteLine("Hello, become to y Mystery Number ");
+Console.WriteLine("Hello, become to my Mystery Number ");
 
 Console.WriteLine("Who's playing. (Player or IA)");
-string player = Console.ReadLine();
+string player = Console.ReadLine().ToLower();
 bool isPlay = true;
 int tentatives = 0;
 
 if (player == "IA" || player == "AI" || player == "ia" || player == "ai")
 {
     Console.WriteLine("Choice the difficulty. (Easy, Normal, Hard)");
-    string difficulty = Console.ReadLine();
+    string difficulty = Console.ReadLine().ToLower();
     int numberMax = 0;
 
     if (difficulty == "Easy" || difficulty =="easy")
@@ -29,7 +29,6 @@ if (player == "IA" || player == "AI" || player == "ia" || player == "ai")
         numberMax = 500;
     }
 
-    //else numberMax = 500;
 
     Random random = new Random();
     int numberSecret = random.Next(1, numberMax);
@@ -86,29 +85,36 @@ if (player == "IA" || player == "AI" || player == "ia" || player == "ai")
 if (player == "Player" || player == "player")
 {
     Console.WriteLine("What the number min");
-    int Min = Convert.ToInt32(Console.ReadLine());
+    int downLimit = Convert.ToInt32(Console.ReadLine());
     Console.WriteLine("What the number max");
-    int Max = Convert.ToInt32(Console.ReadLine());
+    int upLimit = Convert.ToInt32(Console.ReadLine());
     while (isPlay)
     {
-        Random random = new Random();
-        int number = random.Next(Min, Max);
+        int researchZone = upLimit - downLimit;
+        int center = Convert.ToInt32(researchZone * 0.5f);
+        int number = downLimit + center;
         Console.WriteLine("is the number " + number + " ? (Yes, smaller or greater)");
         string answer = Console.ReadLine();
+        //bool userAnswerIsNotValid = true;
+        //while (userAnswerIsNotValid)
+        //{
+
+        //}
         if (answer == "Yes" || answer == "yes")
         {
             Console.WriteLine("I found in : " + tentatives);
             Console.WriteLine("Do you want to start again?");
-            string decision = Console.ReadLine();
-            isPlay = decision == "Yes";
+            string decision = Console.ReadLine().ToLower();
+
+            isPlay = decision == "yes";
         }
         if (answer == "smaller")
         {
-            Max = number;
+            upLimit = number;
         }
         if (answer == "greater")
         {
-            Min = number;
+            downLimit = number;
         }
 
         tentatives++;
