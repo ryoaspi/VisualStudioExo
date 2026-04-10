@@ -37,8 +37,6 @@ if (player == "IA" || player == "AI" || player == "ia" || player == "ai")
     Console.WriteLine("Guess the number between 1 and " + numberMax);
 
     
-    bool firstTentative = true;
-    
     while (isPlay)
     {
         int userNumber = Convert.ToInt32(Console.ReadLine());
@@ -94,30 +92,37 @@ if (player == "Player" || player == "player")
         int center = Convert.ToInt32(researchZone * 0.5f);
         int number = downLimit + center;
         Console.WriteLine("is the number " + number + " ? (Yes, smaller or greater)");
-        string answer = Console.ReadLine();
-        //bool userAnswerIsNotValid = true;
-        //while (userAnswerIsNotValid)
-        //{
-
-        //}
-        if (answer == "Yes" || answer == "yes")
-        {
-            Console.WriteLine("I found in : " + tentatives);
-            Console.WriteLine("Do you want to start again?");
-            string decision = Console.ReadLine().ToLower();
-
-            isPlay = decision == "yes";
-        }
-        if (answer == "smaller")
-        {
-            upLimit = number;
-        }
-        if (answer == "greater")
-        {
-            downLimit = number;
-        }
-
+        string answer = Console.ReadLine().ToLower();
         tentatives++;
+        bool userAnswerValid = false;
+        while (userAnswerValid == false)
+        {
+            if (answer == "Yes" || answer == "yes")
+            {
+                userAnswerValid = true;
+                Console.WriteLine("I found in : " + tentatives);
+                Console.WriteLine("Do you want to start again?");
+                string decision = Console.ReadLine().ToLower();
+
+                isPlay = decision == "yes";
+            }
+            else if (answer == "smaller")
+            {
+                upLimit = number;
+                userAnswerValid = true;
+            }
+            else if (answer == "greater")
+            {
+                downLimit = number;
+                userAnswerValid = true;
+            }
+            else
+                Console.WriteLine("Answer no valide");
+        }
+        
+
+
+        
     }
 
 
